@@ -1,0 +1,216 @@
+:root {
+    /* Team 293's colours. The team red is kept for Stop, errors and the logo, so that red always stands out. */
+    --primary: #446581;
+    --navy: #2c4458;
+    --red: #d7124d;
+    --dark-red: #970c36;
+    --tint: #e3ebf1;
+    --green: #0a7d2c;
+    --amber: #8a5a00;
+    --ink: #1b242b;
+    --muted: #5b6871;
+    --line: #d9e0e5;
+    --page: #f1f4f6;
+
+    --Dash-Fill-Interactive-Strong: var(--primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); }
+h1, h2, h3, h4 { margin: 0; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 1rem; }
+h4 { font-size: .9rem; margin-bottom: 6px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); font-weight: normal; }
+
+/* Frame */
+
+.frame { display: grid; grid-template-columns: 190px 1fr; height: 100vh; }
+.content { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#page { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
+
+.nav {
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--navy); color: #fff;
+}
+.brand { margin-bottom: 12px; padding: 14px 12px 10px; background: #fff; border-bottom: 4px solid var(--red); }
+.brand img { display: block; width: 100%; }
+.nav-link { margin: 0 10px; padding: 9px 12px; border-radius: 6px; color: inherit; text-decoration: none; }
+.nav-link:hover { background: #ffffff1f; }
+.nav-link.active { background: #fff; color: var(--navy); font-weight: 600; }
+.sponsor { margin: auto 22px 16px; font-size: .85rem; line-height: 1.4; color: #c9d5dd; }
+.sponsor strong { display: block; color: #fff; }
+
+.status-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    min-height: 57px; padding: 8px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+.robot-status { flex: 1; min-width: 180px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.robot-status::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #999; }
+.robot-status.ready::before { background: var(--primary); }
+.robot-status.waiting::before { background: #e79a00; }
+.robot-status.running::before { background: var(--green); }
+.robot-status.error { color: var(--red); }
+.robot-status.error::before { background: var(--red); }
+
+.battery { display: flex; align-items: center; gap: 6px; }
+.battery, .ping { font-variant-numeric: tabular-nums; }
+.battery-bar { width: 28px; height: 13px; padding: 2px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.battery-bar span { display: block; height: 100%; border-radius: 1px; background: var(--ink); }
+.battery-bar.low { border-color: var(--red); }
+.battery-bar.low span { background: var(--red); }
+.battery-low { color: var(--red); font-weight: 600; }
+.ping { color: var(--muted); min-width: 44px; }
+.ping:empty, .battery:empty { display: none; }
+
+.pads { display: flex; align-items: center; gap: 6px; }
+.pad { color: var(--muted); }
+.pad:not(:first-child) { margin-left: 8px; }
+.pad.active { color: var(--green); font-weight: 600; }
+.pad.active::after { content: ' ✓'; }
+
+/* Floating, because Stop must never move when a notice appears. */
+.notice {
+    position: fixed; right: 24px; bottom: 24px; z-index: 5; max-width: 420px;
+    padding: 12px 16px; border-radius: 8px; background: var(--navy); color: #fff;
+    box-shadow: 0 4px 16px #0004; pointer-events: none;
+}
+.notice.error { background: var(--dark-red); }
+.server-lost { display: none; }
+.server-gone .server-lost {
+    display: block; position: fixed; inset: 0 0 auto 0; z-index: 10;
+    padding: 14px; text-align: center; font-weight: 600; background: var(--red); color: #fff;
+}
+
+/* Controls */
+
+button {
+    font: inherit; padding: 6px 14px;
+    border: 1px solid transparent; border-radius: 6px;
+    background: var(--primary); color: #fff; cursor: pointer;
+}
+button:hover:not(:disabled) { filter: brightness(1.12); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button:focus-visible, a:focus-visible { outline: 3px solid #8fb4d1; outline-offset: 1px; }
+button.quiet, .keyboard-toggle { background: #fff; color: var(--ink); border-color: #bcc7cf; }
+button.quiet:hover:not(:disabled), .keyboard-toggle:hover { filter: none; background: var(--tint); }
+button.quiet.danger { color: var(--red); }
+button.start { background: var(--green); }
+button.stop { background: var(--red); }
+.keyboard-toggle { font-size: .85rem; padding: 3px 8px; }
+.keyboard-toggle.active { background: #dff3e4; border-color: var(--green); color: var(--green); font-weight: 600; }
+
+input[type=text] { font: inherit; }
+.dash-dropdown { width: 100%; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.card-header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 12px; white-space: nowrap; }
+.card-header > :first-child { margin-right: auto; }
+a { color: var(--primary); }
+
+/* Robot control */
+
+.control-page { display: grid; grid-template-columns: clamp(310px, 31vw, 400px) minmax(0, 1fr); gap: 16px; height: 100%; }
+.control-column { display: flex; flex-direction: column; gap: 16px; }
+.pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.selected-op-mode { font-size: 1.4rem; font-weight: 600; margin: 16px 0; overflow-wrap: anywhere; }
+.run-buttons { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; }
+.run-buttons button { font-size: 1.15rem; font-weight: 600; padding: 16px 0; }
+.queue-row { margin-top: 16px; }
+.queue-row label { display: block; margin-bottom: 6px; }
+
+.control-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0; }
+/* With a graph, the telemetry text gives up some room but both stay in view. An error adds its own height. */
+.control-main .telemetry-card { flex: 1 0 auto; min-height: 200px; }
+.control-graph:empty { display: none; }
+.control-graph { flex: 1.5 1 0; min-height: 380px; display: flex; }
+.control-graph .graph-card { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.control-graph .toolbar { gap: 8px; margin-bottom: 4px; }
+.control-graph .graph { flex: 1; min-height: 0; height: auto; }
+/* Room for the graph itself matters more here. The Graphing page has these. */
+.control-graph #graph-table, .control-graph #export-csv, .control-graph #clear-graph { display: none; }
+
+.timer { font-size: 3.4rem; font-weight: 600; font-variant-numeric: tabular-nums; margin: 4px 0 10px; line-height: 1.1; }
+
+.telemetry-card { display: flex; flex-direction: column; }
+.telemetry {
+    flex: 1 1 100px; min-height: 0; margin: 0; padding: 12px; overflow: auto;
+    border: 1px solid var(--line); border-radius: 8px; background: #fafbfc;
+    font-size: .95rem; line-height: 1.5; white-space: pre-wrap;
+}
+.system-message { padding: 10px 12px; margin-bottom: 12px; border-radius: 8px; font-weight: 600; white-space: pre-wrap; }
+.system-message.error { background: #fde8ee; color: var(--dark-red); }
+.system-message.warning { background: #fff3d6; color: var(--amber); }
+.stack-trace { padding: 12px; margin-bottom: 12px; border: 1px solid #f0aec1; border-radius: 8px; }
+.stack-trace pre { margin: 0; max-height: 220px; overflow: auto; font-size: .85rem; }
+
+/* Graphing */
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.toolbar > .full-row { flex: 1 0 100%; }
+.toolbar > * { flex: none; }
+#graph-window { width: 128px; }
+.graph { height: min(62vh, 640px); }
+.values-table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+.values-table th, .values-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.values-table td { font-variant-numeric: tabular-nums; }
+.values-table thead th { color: var(--muted); font-weight: normal; }
+.values-table th:first-child { text-align: left; font-weight: normal; }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
+
+/* Field view */
+
+.field-page { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+.field { height: calc(100vh - 124px); }
+fieldset { margin: 10px 0 0; padding: 0 12px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.setting { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 8px; margin-top: 8px; }
+.readout { margin-top: 14px; font-variant-numeric: tabular-nums; }
+
+/* Configuration */
+
+.page-message:not(:empty) { padding: 10px 12px; margin-bottom: 12px; border-radius: 8px; background: var(--tint); }
+.config-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.config-name { margin-right: auto; font-weight: 600; overflow-wrap: anywhere; }
+.badge { padding: 2px 8px; border-radius: 10px; background: #dff3e4; color: var(--green); font-size: .85rem; }
+.usb-device { padding: 16px 0; border-top: 1px solid var(--line); }
+.usb-device .setting { grid-template-columns: 90px 1fr 90px; max-width: 560px; }
+.serial { margin-left: 10px; font-size: .85rem; }
+details { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+summary { font-weight: 600; cursor: pointer; }
+.port-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; margin-top: 14px; }
+.port-row { display: grid; grid-template-columns: 26px 1.3fr 1fr; align-items: center; gap: 8px; margin-bottom: 6px; }
+.port-number { text-align: center; color: var(--muted); }
+
+/* Keyboard */
+
+.key-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.key-sharing { grid-column: 1 / -1; margin: 0; }
+.key-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 20px 24px; }
+.key-groups h3 { margin-bottom: 6px; font-size: .9rem; }
+.key-row { display: grid; grid-template-columns: 1fr 102px 28px; align-items: center; gap: 5px; line-height: 1.2; margin-bottom: 6px; }
+.key-button { padding: 4px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.key-button.unset { color: var(--muted); border-style: dashed; }
+.key-clear { padding: 4px 0; }
+/* The label is swapped here and not in the DOM, which belongs to Dash. */
+button.key-button.waiting { font-size: 0; border-color: var(--primary); background: var(--tint); }
+.key-button.waiting::after { content: 'Press a key…'; font-size: .95rem; color: var(--primary); }
+
+@media (max-width: 900px) {
+    .frame { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .nav { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px; border-bottom: 4px solid var(--red); }
+    .nav-link { margin: 0; }
+    .brand { margin: 0 4px 0 0; padding: 4px 8px; border: 0; border-radius: 6px; }
+    .brand img { width: 62px; }
+    .sponsor { display: none; }
+    .control-page, .field-page, .key-maps { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .control-main .telemetry-card { min-height: 320px; }
+    .field { height: 100vw; }
+    .port-groups { grid-template-columns: 1fr; }
+}
