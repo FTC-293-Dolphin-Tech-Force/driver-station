@@ -1,0 +1,31 @@
+[project]
+name = "ftc-driver-station"
+version = "0.1.0"
+description = "A FIRST Tech Challenge driver station for PC, in Python with Plotly Dash"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dash>=4.0",
+    "plotly>=6.0",
+    "pygame-ce>=2.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ftc-driver-station = "driver_station.__main__:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["robocol", "driver_station", "driver_station.ui"]
+
+[tool.setuptools.package-data]
+driver_station = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
